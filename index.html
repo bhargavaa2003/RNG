@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rama Narayana Gurukulam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --bg:          #F5EEE0;
+  --bg-alt:      #EDE5D2;
+  --cream:       #FAF7F0;
+  --maroon:      #5C1520;
+  --maroon-deep: #3D0A12;
+  --gold:        #B8893A;
+  --gold-mid:    #C9973E;
+  --gold-light:  #DDB96A;
+  --gold-pale:   #F0E4C0;
+  --bark:        #2C1810;
+  --text:        #3A2218;
+  --text-mid:    #6B4530;
+  --text-muted:  #9B7B6A;
+  --border:      rgba(184,137,58,0.28);
+  --border-soft: rgba(184,137,58,0.15);
+  --shadow-sm:   0 1px 8px rgba(44,24,16,0.07);
+  --shadow:      0 3px 24px rgba(44,24,16,0.1);
+  --shadow-lg:   0 8px 48px rgba(44,24,16,0.14);
+  --nav-h:       66px;
+  --r:           0px;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.78;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width:100%; display:block; }
+ul { list-style: none; }
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════ */
+h1,h2,h3,h4,h5 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--maroon);
+}
+h1 { font-size: clamp(2.8rem, 5.5vw, 5rem); }
+h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); }
+h3 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); }
+h4 { font-size: 1.25rem; }
+p  { font-size: 1.05rem; color: var(--text-mid); }
+
+.eyebrow {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin-bottom: 0.6rem;
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s;
+}
+#nav.scrolled { box-shadow: var(--shadow); }
+
+.nav-brand {
+  display: flex; align-items: center; gap: 11px;
+  cursor: pointer; flex-shrink: 0;
+}
+.nav-seal {
+  height: 44px; width: auto;
+  display: flex; align-items: center;
+  flex-shrink: 0;
+}
+.nav-seal img {
+  height: 44px; width: auto;
+  mix-blend-mode: multiply;
+}
+/* If using inline SVG instead of img */
+.nav-seal svg { height: 44px; width: auto; }
+.nav-name-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 600;
+  color: var(--maroon); line-height: 1.15;
+  display: block;
+}
+.nav-name-sub {
+  font-family: 'Cinzel', serif; font-size: 0.52rem;
+  letter-spacing: 0.22em; color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-links a {
+  font-family: 'Cinzel', serif; font-size: 0.62rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-mid); padding: 6px 12px;
+  position: relative; transition: color 0.22s;
+  white-space: nowrap;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: 0; left: 12px; right: 12px;
+  height: 1.5px; background: var(--gold);
+  transform: scaleX(0); transition: transform 0.22s;
+}
+.nav-links a:hover { color: var(--maroon); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--maroon); }
+
+.nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.nav-btn-login {
+  font-family: 'Cinzel', serif; font-size: 0.6rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--maroon); border: 1px solid var(--border);
+  padding: 7px 16px; cursor: pointer; transition: all 0.22s;
+  background: transparent;
+}
+.nav-btn-login:hover { background: var(--gold-pale); border-color: var(--gold); }
+.nav-btn-donate {
+  font-family: 'Cinzel', serif; font-size: 0.6rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--cream); background: var(--maroon);
+  padding: 7px 18px; cursor: pointer; transition: all 0.22s;
+  border: 1px solid var(--maroon);
+}
+.nav-btn-donate:hover { background: var(--maroon-deep); }
+
+/* Mobile menu toggle */
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 6px;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--maroon); transition: all 0.3s;
+}
+
+/* ═══════════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════════ */
+#app {
+  min-height: 100vh;
+  padding-top: var(--nav-h);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+#app.leaving { opacity: 0; transform: translateY(6px); }
+#app.entering { opacity: 0; transform: translateY(-6px); }
+
+/* ═══════════════════════════════════════════
+   LAYOUT UTILITIES
+═══════════════════════════════════════════ */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+.wrap-narrow { max-width: 780px; margin: 0 auto; padding: 0 40px; }
+.section { padding: 80px 40px; }
+.section-sm { padding: 52px 40px; }
+.tc { text-align: center; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-4 { gap: 16px; }
+.gap-6 { gap: 24px; }
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+.mt-8 { margin-top: 32px; }
+.mt-10 { margin-top: 40px; }
+.mt-12 { margin-top: 48px; }
+
+/* ═══════════════════════════════════════════
+   ORNAMENT DIVIDER
+═══════════════════════════════════════════ */
+.ornament {
+  display: flex; align-items: center; gap: 14px;
+  margin: 24px 0; color: var(--gold);
+}
+.ornament::before, .ornament::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to var(--d,right), transparent, var(--border));
+}
+.ornament::after { --d: left; }
+.ornament-center {
+  width: fit-content; margin: 24px auto;
+}
+.ornament-center::before, .ornament-center::after {
+  width: 60px; flex: none;
+}
+.orn-sym { font-size: 14px; opacity: 0.8; }
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn {
+  display: inline-block; cursor: pointer;
+  font-family: 'Cinzel', serif; font-size: 0.65rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 13px 30px; transition: all 0.25s;
+  border: none; text-decoration: none;
+}
+.btn-primary {
+  background: var(--maroon); color: var(--gold-pale);
+}
+.btn-primary:hover {
+  background: var(--maroon-deep);
+  box-shadow: 0 4px 20px rgba(92,21,32,0.25);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent; color: var(--maroon);
+  border: 1px solid var(--maroon);
+}
+.btn-outline:hover { background: var(--maroon); color: var(--gold-pale); }
+.btn-gold {
+  background: var(--gold-mid); color: var(--maroon-deep);
+}
+.btn-gold:hover { background: var(--gold-light); }
+.btn-sm { padding: 8px 20px; font-size: 0.58rem; }
+
+/* ═══════════════════════════════════════════
+   PAGE HEADER (inner pages)
+═══════════════════════════════════════════ */
+.page-header {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 52px 40px 44px;
+  position: relative; overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.page-header .eyebrow { color: var(--gold-mid); }
+.page-header h1 { font-size: clamp(2.2rem, 4vw, 3.5rem); color: var(--maroon); }
+.page-header p { max-width: 560px; margin-top: 10px; }
+.ph-kolam {
+  position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+  width: 140px; height: 140px; opacity: 0.08;
+}
+
+/* ═══════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════ */
+.card {
+  background: var(--cream);
+  border: 1px solid var(--border-soft);
+  padding: 32px 28px;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.card-accent {
+  border-left: 3px solid var(--gold);
+}
+
+/* ═══════════════════════════════════════════
+   PHOTO PLACEHOLDER CELLS
+═══════════════════════════════════════════ */
+.photo-cell {
+  background: var(--bg-alt);
+  border: 1px solid var(--border-soft);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px;
+  color: var(--gold); font-size: 24px;
+  cursor: pointer; transition: all 0.25s;
+  position: relative; overflow: hidden;
+}
+.photo-cell::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, rgba(184,137,58,0.04), transparent);
+}
+.photo-cell:hover {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+}
+.photo-cell-label {
+  font-family: 'Cinzel', serif; font-size: 0.55rem;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-muted); position: relative; z-index: 1;
+}
+.photo-cell-icon { position: relative; z-index: 1; opacity: 0.5; }
+
+/* ═══════════════════════════════════════════
+   LINEAGE NODE
+═══════════════════════════════════════════ */
+.lineage-flow {
+  display: flex; align-items: center;
+  justify-content: center; flex-wrap: wrap;
+  gap: 0; margin: 40px auto;
+}
+.l-node { text-align: center; padding: 20px 16px; }
+.l-ring {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px; transition: all 0.3s;
+  color: var(--gold-mid);
+}
+.l-node:hover .l-ring { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-pale); }
+.l-node.highlight .l-ring {
+  border-color: var(--gold); border-width: 2px;
+  background: var(--gold-pale);
+}
+.l-name-txt {
+  font-family: 'Cormorant Garamond', serif; font-size: 0.95rem;
+  color: var(--maroon); font-weight: 500;
+  display: block; line-height: 1.3;
+}
+.l-role-txt {
+  font-family: 'Cinzel', serif; font-size: 0.52rem;
+  letter-spacing: 0.16em; color: var(--text-muted);
+  text-transform: uppercase; margin-top: 4px; display: block;
+}
+.l-arrow { color: var(--border); font-size: 18px; align-self: center; padding-bottom: 28px; }
+
+/* ═══════════════════════════════════════════
+   EVENT ROW
+═══════════════════════════════════════════ */
+.event-row {
+  display: grid; grid-template-columns: 88px 1fr auto;
+  gap: 28px; align-items: start;
+  background: var(--cream);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--gold);
+  padding: 24px 28px; margin-bottom: 14px;
+  transition: box-shadow 0.25s;
+}
+.event-row:hover { box-shadow: var(--shadow); }
+.ev-day {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; color: var(--maroon); font-weight: 300;
+  line-height: 1; display: block;
+}
+.ev-mo {
+  font-family: 'Cinzel', serif; font-size: 0.55rem;
+  letter-spacing: 0.2em; color: var(--gold-mid); text-transform: uppercase;
+}
+.ev-title { font-size: 1.2rem; color: var(--maroon); margin-bottom: 6px; }
+.ev-desc { font-size: 0.95rem; color: var(--text-mid); margin-bottom: 8px; }
+.ev-meta {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  font-family: 'Cinzel', serif; font-size: 0.55rem;
+  letter-spacing: 0.12em; color: var(--text-muted); text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   GALLERY TABS
+═══════════════════════════════════════════ */
+.tab-bar {
+  display: flex; border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 32px;
+}
+.tab-btn {
+  font-family: 'Cinzel', serif; font-size: 0.62rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 10px 24px; color: var(--text-muted);
+  cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; transition: all 0.22s;
+  background: none; border-left: none; border-right: none; border-top: none;
+  border-bottom: 2px solid transparent;
+}
+.tab-btn:hover { color: var(--maroon); }
+.tab-btn.on { color: var(--maroon); border-bottom-color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   KRITI LIST
+═══════════════════════════════════════════ */
+.kriti-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid var(--border-soft);
+}
+.kr-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--bark); }
+.kr-raga { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+.kr-badge {
+  font-family: 'Cinzel', serif; font-size: 0.55rem; letter-spacing: 0.14em;
+  border: 1px solid var(--border); color: var(--maroon);
+  padding: 4px 12px; white-space: nowrap;
+  background: var(--cream);
+}
+.kr-badge.free { border-color: var(--gold); color: var(--gold-mid); background: var(--gold-pale); }
+
+/* ═══════════════════════════════════════════
+   FORM ELEMENTS
+═══════════════════════════════════════════ */
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label {
+  font-family: 'Cinzel', serif; font-size: 0.58rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--cream); border: 1px solid var(--border);
+  color: var(--text); padding: 11px 14px;
+  font-family: 'EB Garamond', serif; font-size: 1.02rem;
+  outline: none; transition: border-color 0.22s; width: 100%;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea { height: 110px; resize: vertical; }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+#footer {
+  background: var(--maroon-deep);
+  color: rgba(240,228,192,0.5);
+  padding: 52px 40px 28px;
+  margin-top: 0;
+}
+.foot-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.foot-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gold-pale); margin-bottom: 6px; font-weight: 500; }
+.foot-brand-line { font-size: 0.82rem; line-height: 1.7; }
+.foot-brand-italic { font-style: italic; color: rgba(196,151,62,0.4); margin-bottom: 8px; display: block; }
+.foot-col-head { font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-mid); margin-bottom: 14px; }
+.foot-col a { display: block; color: rgba(240,228,192,0.4); font-size: 0.88rem; margin-bottom: 7px; transition: color 0.22s; cursor: pointer; }
+.foot-col a:hover { color: var(--gold-pale); }
+.foot-bottom { border-top: 1px solid rgba(196,151,62,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+.foot-om { font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.3em; color: var(--gold-mid); opacity: 0.45; }
+
+/* ═══════════════════════════════════════════
+   DONATION TIERS
+═══════════════════════════════════════════ */
+.tier-card {
+  background: var(--cream); border: 1px solid var(--border-soft);
+  padding: 28px 22px; text-align: center; cursor: pointer;
+  transition: all 0.25s;
+}
+.tier-card:hover, .tier-card.sel {
+  background: var(--maroon); border-color: var(--maroon);
+}
+.tier-amt {
+  font-family: 'Cormorant Garamond', serif; font-size: 2.4rem;
+  color: var(--maroon); display: block; margin-bottom: 4px;
+  transition: color 0.25s;
+}
+.tier-card:hover .tier-amt, .tier-card.sel .tier-amt { color: var(--gold-light); }
+.tier-lbl {
+  font-family: 'Cinzel', serif; font-size: 0.6rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-muted); transition: color 0.25s;
+}
+.tier-card:hover .tier-lbl, .tier-card.sel .tier-lbl { color: rgba(221,185,106,0.65); }
+.tier-desc { font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; transition: color 0.25s; }
+.tier-card:hover .tier-desc, .tier-card.sel .tier-desc { color: rgba(221,185,106,0.5); }
+
+/* ═══════════════════════════════════════════
+   MANDALA CALLOUT CARD
+═══════════════════════════════════════════ */
+.mandala-card {
+  background: var(--maroon); color: var(--gold-pale);
+  padding: 28px 32px; position: relative;
+}
+.mandala-card::after {
+  content: ''; position: absolute;
+  right: -6px; bottom: -6px; left: 6px; top: 6px;
+  border: 1px solid var(--border); z-index: -1;
+}
+.mandala-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; font-weight: 300;
+  color: var(--gold-mid); line-height: 1; display: block;
+}
+.mandala-sub {
+  font-family: 'Cinzel', serif; font-size: 0.58rem;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold-mid); opacity: 0.6; margin-top: 10px; display: block;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 56px 20px; }
+  .wrap, .wrap-narrow { padding: 0 20px; }
+  .event-row { grid-template-columns: 70px 1fr; }
+  .event-row .btn-sm { display: none; }
+  .page-header { padding: 40px 20px 36px; }
+}
+@media (max-width: 540px) {
+  #nav { padding: 0 20px; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   HERO ANIMATED BACKGROUND
+═══════════════════════════════════════════ */
+.hero-bg-wrap {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.hero-bg-layer {
+  position: absolute; inset: 0;
+  filter: grayscale(100%) sepia(18%);
+  animation: heroBgZoom 18s ease-in-out infinite;
+}
+.hero-bg-layer img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 20%;
+  display: block;
+}
+/* 3-image crossfade — each image on for ~8s, 2s blend between */
+.hero-bg-layer.l1 { animation: heroFade1 24s ease-in-out infinite; }
+.hero-bg-layer.l2 { animation: heroFade2 24s ease-in-out infinite; }
+.hero-bg-layer.l3 { animation: heroFade3 24s ease-in-out infinite; }
+
+@keyframes heroFade1 {
+  0%, 25%  { opacity: 1; }
+  33%, 92% { opacity: 0; }
+  100%     { opacity: 1; }
+}
+@keyframes heroFade2 {
+  0%, 30%  { opacity: 0; }
+  36%, 58% { opacity: 1; }
+  66%, 100%{ opacity: 0; }
+}
+@keyframes heroFade3 {
+  0%, 63%  { opacity: 0; }
+  70%, 92% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+/* Hero wash overlay — keeps text perfectly readable */
+.hero-bg-wash {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(250,247,240,0.89) 0%,
+    rgba(245,238,224,0.84) 45%,
+    rgba(237,229,210,0.88) 100%
+  );
+}
+
+/* ═══════════════════════════════════════════
+   DRONE PULSE — tanpura ambient animation
+═══════════════════════════════════════════ */
+.drone-tanpura {
+  position: absolute; pointer-events: none;
+  animation: dronePulse 11s ease-in-out infinite;
+}
+@keyframes dronePulse {
+  0%, 100% { opacity: 0.045; transform: scale(1) rotate(-14deg); }
+  50%       { opacity: 0.085; transform: scale(1.022) rotate(-14deg); }
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.88s cubic-bezier(0.22,1,0.36,1), transform 0.88s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.on { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.10s; }
+.reveal-d2 { transition-delay: 0.20s; }
+.reveal-d3 { transition-delay: 0.30s; }
+.reveal-d4 { transition-delay: 0.40s; }
+
+/* ═══════════════════════════════════════════
+   PORTRAIT RING (lineage & about)
+═══════════════════════════════════════════ */
+.portrait-ring {
+  border-radius: 50%; overflow: hidden;
+  border: 2px solid var(--border);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5.5px var(--border);
+  flex-shrink: 0;
+  background: var(--bg-alt);
+  position: relative;
+}
+.portrait-ring img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  display: block;
+  filter: grayscale(18%) sepia(10%);
+  transition: filter 0.4s;
+}
+.portrait-ring:hover img { filter: grayscale(0%) sepia(5%); }
+.portrait-ring .ring-fallback {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0.22;
+}
+.portrait-ring img.loaded + .ring-fallback { display: none; }
+
+/* Lineage portrait row */
+.lineage-portrait-row {
+  display: flex; align-items: center;
+  justify-content: center; gap: 0;
+  flex-wrap: nowrap; overflow-x: auto;
+  margin: 40px 0 32px; padding: 4px 0;
+}
+.lp-node {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+.lp-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.92rem; font-weight: 500;
+  color: var(--maroon); text-align: center;
+  line-height: 1.25; max-width: 100px;
+}
+.lp-role {
+  font-family: 'Cinzel', serif;
+  font-size: 0.5rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--text-muted);
+  text-align: center;
+}
+.lp-arrow {
+  width: 44px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding-bottom: 28px;
+  color: var(--gold); opacity: 0.55; font-size: 16px;
+}
+.lp-node.hero .portrait-ring {
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--gold), 0 4px 24px rgba(92,21,32,0.18);
+}
+.lp-node.hero .lp-name { color: var(--maroon-deep); font-size: 1rem; font-weight: 600; }
+
+/* ═══════════════════════════════════════════
+   SILK TEXTURE (subtle diagonal weave)
+═══════════════════════════════════════════ */
+.silk {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px, transparent 4px,
+      rgba(184,137,58,0.025) 4px, rgba(184,137,58,0.025) 5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px, transparent 4px,
+      rgba(92,21,32,0.015) 4px, rgba(92,21,32,0.015) 5px
+    );
+}
+
+/* ═══════════════════════════════════════════
+   GURU PHOTO GRID (About page)
+═══════════════════════════════════════════ */
+.guru-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 6px;
+}
+.guru-photo-main {
+  grid-column: span 2;
+  height: 340px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.guru-photo-main img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  filter: grayscale(10%) sepia(8%);
+  transition: transform 0.7s ease;
+}
+.guru-photo-main:hover img { transform: scale(1.03); }
+.guru-photo-side {
+  height: 160px; overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+.guru-photo-side img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  filter: grayscale(15%) sepia(10%);
+  transition: transform 0.7s ease;
+}
+.guru-photo-side:hover img { transform: scale(1.05); }
+
+/* KVN honour photo */
+.kvn-honour {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.kvn-honour img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  filter: grayscale(20%) sepia(15%);
+}
+.kvn-honour-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(44,24,16,0.7), transparent);
+  padding: 12px 14px 10px;
+  font-family: 'Cinzel', serif; font-size: 0.52rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold-light);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav id="nav">
+  <div class="nav-brand" onclick="go('home')">
+    <div class="nav-seal" id="nav-seal-logo"></div>
+    <div>
+      <span class="nav-name-main">Rama Narayana Gurukulam</span>
+      <span class="nav-name-sub">Nadagrama · Tyagaraja Parampara</span>
+    </div>
+  </div>
+
+  <div class="nav-links" id="nav-links">
+    <a onclick="go('home')"       data-page="home">Home</a>
+    <a onclick="go('about')"      data-page="about">About</a>
+    <a onclick="go('gudinamana')" data-page="gudinamana">Gudinamana</a>
+    <a onclick="go('festival')"   data-page="festival">Festival</a>
+    <a onclick="go('events')"     data-page="events">Events</a>
+    <a onclick="go('gallery')"    data-page="gallery">Gallery</a>
+    <a onclick="go('library')"    data-page="library">Library</a>
+  </div>
+
+  <div class="nav-actions">
+    <button class="nav-btn-login" onclick="go('portal')">Student Login</button>
+    <button class="nav-btn-donate" onclick="go('donate')">Donate</button>
+    <div class="nav-hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ APP SHELL ═══════════ -->
+<div id="app"></div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer id="footer">
+  <div class="foot-grid wrap">
+    <div>
+      <div class="foot-brand-name">Rama Narayana Gurukulam</div>
+      <span class="foot-brand-italic">KVN School · Ariyakudi Bani · Tyagaraja Parampara</span>
+      <p class="foot-brand-line">A living tradition of Carnatic music, sustained by bhakti and the gurukul way of learning.</p>
+    </div>
+    <div class="foot-col">
+      <div class="foot-col-head">The Gurukulam</div>
+      <a onclick="go('about')">About Us</a>
+      <a onclick="go('about')">The Guru</a>
+      <a onclick="go('about')">Parampara</a>
+      <a onclick="go('portal')">Admissions</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-col-head">Programmes</div>
+      <a onclick="go('gudinamana')">Gudinamana</a>
+      <a onclick="go('festival')">Nadagramotsava</a>
+      <a onclick="go('events')">Events</a>
+      <a onclick="go('library')">Kriti Library</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-col-head">Support</div>
+      <a onclick="go('donate')">Donate</a>
+      <a onclick="go('donate')">Trust Info</a>
+      <a onclick="go('contact')">Contact</a>
+      <a onclick="go('portal')">Student Login</a>
+    </div>
+  </div>
+  <div class="foot-bottom wrap">
+    <p>© 2025 Rama Narayana Gurukulam Trust. All rights reserved.</p>
+    <span class="foot-om" style="display:inline-flex;align-items:center;gap:8px;opacity:0.45;"><span id="foot-tanpura-mark"></span><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.88rem;letter-spacing:0.15em;">nadagrama</span></span>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════════════════════
+   LOGO & SVG SYSTEM
+   ─ tanpuraSVG() : instrument only (for nav icon, watermarks)
+   ─ logoSVG()    : instrument + text (for frames, about page)
+   ─ kolam()      : geometric ring pattern (secondary ornament)
+   ─ LOGO_IMG_PATH: drop your actual .jpeg here once you have a file path
+════════════════════════════════════════ */
+
+/* ── If you have the logo JPEG saved to a folder, set this path.
+      It will be used automatically everywhere with mix-blend-mode:multiply
+      to dissolve the black background.
+      e.g. LOGO_IMG_PATH = '/path/to/logo.jpeg'
+      Leave as '' to use the inline SVG version.        ── */
+/* ── Set to your actual logo file once saved: ── */
+const LOGO_IMG_PATH = 'assets/images/logo.jpeg';
+/* ── Badge (circle logo with portrait background): ── */
+const BADGE_IMG_PATH = 'assets/images/badge.jpeg';
+
+/* ── Tanpura instrument — inline SVG illustration
+      Faithful to your logo's style: cream fill, maroon outline.
+      c = stroke/fill color token, op = opacity                  ── */
+const tanpuraSVG = (w=220, h=190, op=1, c='#5C1520') => `
+<svg width="${w}" height="${h}" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:${op}">
+  <!-- ─ RESONATOR BODY ─ -->
+  <ellipse cx="58" cy="152" rx="52" ry="42" fill="#EDD9B0" stroke="${c}" stroke-width="2.4"/>
+  <!-- Inner wood-grain oval -->
+  <ellipse cx="58" cy="152" rx="38" ry="30" fill="none" stroke="${c}" stroke-width="1.1" opacity="0.32"/>
+  <!-- Bottom depth arc -->
+  <path d="M 20 165 Q 58 188 96 165" fill="none" stroke="${c}" stroke-width="1" opacity="0.28"/>
+  <!-- Bridge bar -->
+  <line x1="14" y1="144" x2="102" y2="144" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Saddle notch lines (4 strings) -->
+  <line x1="32" y1="142" x2="32" y2="148" stroke="${c}" stroke-width="1.4"/>
+  <line x1="43" y1="142" x2="43" y2="148" stroke="${c}" stroke-width="1.4"/>
+  <line x1="54" y1="142" x2="54" y2="148" stroke="${c}" stroke-width="1.4"/>
+  <line x1="65" y1="142" x2="65" y2="148" stroke="${c}" stroke-width="1.4"/>
+  <!-- ─ NECK ─ -->
+  <!-- Main neck body (parallelogram at 45°) -->
+  <path d="M 79 112 L 93 116 L 198 22 L 184 18 Z" fill="#EDD9B0" stroke="${c}" stroke-width="2"/>
+  <!-- Neck centre ridge (depth) -->
+  <line x1="86" y1="114" x2="191" y2="20" stroke="${c}" stroke-width="0.9" opacity="0.35"/>
+  <!-- Neck edge shadow line -->
+  <line x1="79" y1="112" x2="184" y2="18" stroke="${c}" stroke-width="0.7" opacity="0.22"/>
+  <!-- ─ STRINGS (4 lines from bridge to tuning pegs) ─ -->
+  <line x1="32" y1="142" x2="183" y2="16" stroke="${c}" stroke-width="0.85" opacity="0.58"/>
+  <line x1="43" y1="143" x2="188" y2="20" stroke="${c}" stroke-width="0.85" opacity="0.58"/>
+  <line x1="54" y1="144" x2="193" y2="23" stroke="${c}" stroke-width="0.85" opacity="0.58"/>
+  <line x1="65" y1="145" x2="198" y2="27" stroke="${c}" stroke-width="0.85" opacity="0.58"/>
+  <!-- ─ PEGBOX ─ -->
+  <path d="M 180 10 L 186 4 L 207 26 L 201 32 Z" fill="#EDD9B0" stroke="${c}" stroke-width="2"/>
+  <!-- Pegbox ridge -->
+  <line x1="182" y1="10" x2="203" y2="27" stroke="${c}" stroke-width="0.8" opacity="0.3"/>
+  <!-- ─ TUNING PEGS (3 circles with stems) ─ -->
+  <!-- Peg stems -->
+  <line x1="183" y1="8"  x2="179" y2="2"  stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="191" y1="16" x2="187" y2="10" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="199" y1="24" x2="195" y2="18" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Peg knobs -->
+  <circle cx="178" cy="2"  r="4.5" fill="${c}"/>
+  <circle cx="186" cy="10" r="4.5" fill="${c}"/>
+  <circle cx="194" cy="18" r="4.5" fill="${c}"/>
+  <!-- ─ NECK-BODY JUNCTION (nut) ─ -->
+  <line x1="83" y1="115" x2="91" y2="113" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>
+</svg>`;
+
+/* ── Full logo: instrument + typeset text, matching your brand logo  ── */
+const logoSVG = (w=340, op=1) => {
+  const scale = w / 340;
+  const h = Math.round(210 * scale);
+  return `
+<svg width="${w}" height="${h}" viewBox="0 0 340 210" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:${op}">
+  <!-- Tanpura instrument (scaled down, positioned left) -->
+  <g transform="scale(0.72) translate(-10, 10)">
+    <ellipse cx="58" cy="152" rx="52" ry="42" fill="#EDD9B0" stroke="#5C1520" stroke-width="2.4"/>
+    <ellipse cx="58" cy="152" rx="38" ry="30" fill="none" stroke="#5C1520" stroke-width="1.1" opacity="0.32"/>
+    <path d="M 20 165 Q 58 188 96 165" fill="none" stroke="#5C1520" stroke-width="1" opacity="0.28"/>
+    <line x1="14" y1="144" x2="102" y2="144" stroke="#5C1520" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="32" y1="142" x2="32" y2="148" stroke="#5C1520" stroke-width="1.4"/>
+    <line x1="43" y1="142" x2="43" y2="148" stroke="#5C1520" stroke-width="1.4"/>
+    <line x1="54" y1="142" x2="54" y2="148" stroke="#5C1520" stroke-width="1.4"/>
+    <line x1="65" y1="142" x2="65" y2="148" stroke="#5C1520" stroke-width="1.4"/>
+    <path d="M 79 112 L 93 116 L 198 22 L 184 18 Z" fill="#EDD9B0" stroke="#5C1520" stroke-width="2"/>
+    <line x1="86" y1="114" x2="191" y2="20" stroke="#5C1520" stroke-width="0.9" opacity="0.35"/>
+    <line x1="32" y1="142" x2="183" y2="16" stroke="#5C1520" stroke-width="0.85" opacity="0.58"/>
+    <line x1="43" y1="143" x2="188" y2="20" stroke="#5C1520" stroke-width="0.85" opacity="0.58"/>
+    <line x1="54" y1="144" x2="193" y2="23" stroke="#5C1520" stroke-width="0.85" opacity="0.58"/>
+    <line x1="65" y1="145" x2="198" y2="27" stroke="#5C1520" stroke-width="0.85" opacity="0.58"/>
+    <path d="M 180 10 L 186 4 L 207 26 L 201 32 Z" fill="#EDD9B0" stroke="#5C1520" stroke-width="2"/>
+    <line x1="183" y1="8"  x2="179" y2="2"  stroke="#5C1520" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="191" y1="16" x2="187" y2="10" stroke="#5C1520" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="199" y1="24" x2="195" y2="18" stroke="#5C1520" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="178" cy="2"  r="4.5" fill="#5C1520"/>
+    <circle cx="186" cy="10" r="4.5" fill="#5C1520"/>
+    <circle cx="194" cy="18" r="4.5" fill="#5C1520"/>
+  </g>
+  <!-- Brand text — right side -->
+  <text x="148" y="100" font-family="'Cinzel',serif" font-size="22" font-weight="600" fill="#5C1520" letter-spacing="2">RAMA NARAYANA</text>
+  <text x="148" y="130" font-family="'Cinzel',serif" font-size="22" font-weight="600" fill="#5C1520" letter-spacing="2">GURUKULAM</text>
+  <!-- Rule -->
+  <line x1="148" y1="142" x2="330" y2="142" stroke="#B8893A" stroke-width="1.2"/>
+  <!-- Nadagrama script -->
+  <text x="220" y="162" font-family="'Cormorant Garamond',serif" font-size="18" font-style="italic" fill="#B8893A" text-anchor="middle" letter-spacing="1">nadagrama</text>
+</svg>`;
+};
+
+/* ── Kolam ring — used as secondary background ornament only ── */
+const kolam = (w=120,h=120,op=0.1) => `
+<svg width="${w}" height="${h}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:${op}">
+  <circle cx="60" cy="60" r="56" stroke="#B8893A" stroke-width="0.8"/>
+  <circle cx="60" cy="60" r="40" stroke="#B8893A" stroke-width="0.6"/>
+  <circle cx="60" cy="60" r="24" stroke="#B8893A" stroke-width="0.5"/>
+  <circle cx="60" cy="60" r="8"  stroke="#B8893A" stroke-width="0.4"/>
+  <line x1="60" y1="4" x2="60" y2="116" stroke="#B8893A" stroke-width="0.5"/>
+  <line x1="4" y1="60" x2="116" y2="60" stroke="#B8893A" stroke-width="0.5"/>
+  <line x1="20" y1="20" x2="100" y2="100" stroke="#B8893A" stroke-width="0.4"/>
+  <line x1="100" y1="20" x2="20" y2="100" stroke="#B8893A" stroke-width="0.4"/>
+  <ellipse cx="60" cy="32" rx="5" ry="12" stroke="#B8893A" stroke-width="0.4" transform="rotate(0 60 60)"/>
+  <ellipse cx="60" cy="32" rx="5" ry="12" stroke="#B8893A" stroke-width="0.4" transform="rotate(45 60 60)"/>
+  <ellipse cx="60" cy="32" rx="5" ry="12" stroke="#B8893A" stroke-width="0.4" transform="rotate(90 60 60)"/>
+  <ellipse cx="60" cy="32" rx="5" ry="12" stroke="#B8893A" stroke-width="0.4" transform="rotate(135 60 60)"/>
+  <ellipse cx="60" cy="32" rx="5" ry="12" stroke="#B8893A" stroke-width="0.4" transform="rotate(180 60 60)"/>
+  <ellipse cx="60" cy="32" rx="5" ry="12" stroke="#B8893A" stroke-width="0.4" transform="rotate(225 60 60)"/>
+  <ellipse cx="60" cy="32" rx="5" ry="12" stroke="#B8893A" stroke-width="0.4" transform="rotate(270 60 60)"/>
+  <ellipse cx="60" cy="32" rx="5" ry="12" stroke="#B8893A" stroke-width="0.4" transform="rotate(315 60 60)"/>
+</svg>`;
+
+const orn = `<div class="ornament ornament-center"><span class="orn-sym">✦</span></div>`;
+
+const lineageNode = (name, role, highlight=false) => `
+<div class="l-node${highlight?' highlight':''}">
+  <div class="l-ring">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <circle cx="11" cy="11" r="9" stroke="#B8893A" stroke-width="${highlight?'1.5':'1'}"/>
+      <circle cx="11" cy="11" r="${highlight?'5':'3'}" fill="#B8893A" opacity="${highlight?'0.5':'0.3'}"/>
+    </svg>
+  </div>
+  <span class="l-name-txt">${name}</span>
+  <span class="l-role-txt">${role}</span>
+</div>`;
+
+/* ── Portrait-based lineage node (uses real photos) ── */
+const lineagePortrait = (name, role, img, size=88, hero=false) => `
+<div class="lp-node${hero?' hero':''}">
+  <div class="portrait-ring" style="width:${size}px;height:${size}px;">
+    <img src="${img}" alt="${name.replace(/<br>/g,' ')}"
+         onload="this.classList.add('loaded')"
+         onerror="this.style.display='none'"/>
+    <div class="ring-fallback">${tanpuraSVG(size*0.55, size*0.48, 1)}</div>
+  </div>
+  <div class="lp-name">${name}</div>
+  <div class="lp-role">${role}</div>
+</div>`;
+
+/* ════════════════════════════════════════
+   PAGE: HOME
+════════════════════════════════════════ */
+const pageHome = () => `
+<!-- HERO -->
+<div style="position:relative;overflow:hidden;background:var(--cream);padding:120px 40px 96px;text-align:center;min-height:540px;display:flex;align-items:center;justify-content:center;">
+
+  <!-- ── Animated background images (3-way crossfade) ── -->
+  <div class="hero-bg-wrap">
+    <div class="hero-bg-layer l1">
+      <img src="assets/images/kvn-1.jpeg" alt="" aria-hidden="true"/>
+    </div>
+    <div class="hero-bg-layer l2">
+      <img src="assets/images/pandit-2.jpeg" alt="" aria-hidden="true"/>
+    </div>
+    <div class="hero-bg-layer l3">
+      <img src="assets/images/kvn-4.jpg" alt="" aria-hidden="true"/>
+    </div>
+  </div>
+
+  <!-- ── Sandalwood wash over images ── -->
+  <div class="hero-bg-wash"></div>
+
+  
+
+  <!-- ── Hero copy ── -->
+  <div style="position:relative;z-index:2;max-width:760px;margin:0 auto;width:100%;">
+    <span class="eyebrow reveal" style="color:var(--gold-mid);">KVN School &nbsp;·&nbsp; Ariyakudi Bani &nbsp;·&nbsp; Tyagaraja Parampara</span>
+    <h1 class="reveal reveal-d1" style="font-size:clamp(3rem,7vw,5.5rem);font-weight:300;color:var(--maroon);letter-spacing:0.03em;line-height:1.05;margin-bottom:12px;">
+      Rama Narayana<br>Gurukulam
+    </h1>
+    <p class="reveal reveal-d2" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.15rem,2.5vw,1.55rem);font-style:italic;color:var(--text-mid);margin-bottom:8px;">
+      Where Bhakti Becomes Music
+    </p>
+    <p class="reveal reveal-d3" style="font-size:0.95rem;color:var(--text-muted);letter-spacing:0.06em;margin-bottom:40px;">
+      A living tradition of Carnatic music, rooted in the ancient gurukul way
+    </p>
+    <div class="reveal reveal-d4" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <span class="btn btn-primary" onclick="go('about')">Enter the Gurukulam</span>
+      <span class="btn btn-outline" onclick="go('gudinamana')">Gudinamana Series</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- STATS BAND -->
+<div style="background:var(--maroon);padding:20px 40px;">
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-light);font-weight:300;">20–30</div>
+      <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;color:rgba(240,228,192,0.55);text-transform:uppercase;">Shishyas</div>
+    </div>
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-light);font-weight:300;">A-Grade</div>
+      <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;color:rgba(240,228,192,0.55);text-transform:uppercase;">AIR Artist</div>
+    </div>
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-light);font-weight:300;">48</div>
+      <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;color:rgba(240,228,192,0.55);text-transform:uppercase;">Temple Concerts Planned</div>
+    </div>
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-light);font-weight:300;">2 Yrs</div>
+      <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;color:rgba(240,228,192,0.55);text-transform:uppercase;">Nadagramotsava</div>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="section" style="background:var(--cream);">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+    <div class="reveal">
+      <span class="eyebrow">The Gurukulam</span>
+      <h2 style="margin-bottom:20px;">A Living Tradition,<br>Passed Hand to Hand</h2>
+      ${orn}
+      <p style="margin-bottom:14px;">Rama Narayana Gurukulam is a seat of authentic Carnatic learning, where the music of Thyagaraja is transmitted in the time-honoured gurukul tradition — not as syllabi, but as lived experience.</p>
+      <p style="margin-bottom:14px;">Founded by <strong style="color:var(--bark);">Pattabhiram Pandit</strong>, an AIR A-grade artist, the gurukulam carries the profound legacy of the <strong style="color:var(--bark);">KVN School</strong> and the <strong style="color:var(--bark);">Ariyakudi bani</strong>.</p>
+      <span class="btn btn-outline mt-6" onclick="go('about')">About the Gurukulam</span>
+    </div>
+    <div style="position:relative;">
+      <div style="border:1px solid var(--border);padding:14px;">
+        <div style="border:1px solid var(--border-soft);background:var(--bg);min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center;">
+          <div style="display:flex;align-items:center;justify-content:center;opacity:0.82;">${logoSVG(220, 1)}</div>
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--text-mid);line-height:1.5;">"संगीतं परमं ब्रह्म<br>संगीतं परमं तपः"</p>
+          <p style="font-size:0.82rem;color:var(--text-muted);font-style:italic;">Music is the highest Brahman<br>Music is the highest austerity</p>
+          <div style="width:40px;height:1px;background:var(--gold);opacity:0.4;"></div>
+          <p style="font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.2em;color:var(--text-muted);text-transform:uppercase;">Pattabhiram Pandit · AIR A-Grade</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMMES CARDS -->
+<div class="section" style="background:var(--bg);">
+  <div class="wrap">
+    <div class="tc reveal" style="margin-bottom:40px;">
+      <span class="eyebrow">Our Programmes</span>
+      <h2>Music as Offering, Music as Learning</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal reveal-d1" style="cursor:pointer;" onclick="go('gudinamana')">
+        <div style="height:160px;background:var(--bg-alt);border:1px solid var(--border-soft);display:flex;align-items:center;justify-content:center;margin:-32px -28px 24px;color:var(--gold);font-size:32px;gap:8px;">
+          ${tanpuraSVG(82, 72, 0.28)}
+        </div>
+        <span class="eyebrow">Monthly Series</span>
+        <h3 style="margin-bottom:10px;font-size:1.5rem;">Gudinamana</h3>
+        <p style="font-size:0.92rem;">Temple concerts performed monthly — bringing Carnatic music back to its devotional home within sacred precincts.</p>
+        <div style="margin-top:16px;font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.18em;color:var(--gold-mid);text-transform:uppercase;cursor:pointer;">Explore Series →</div>
+      </div>
+      <div class="card reveal reveal-d2" style="cursor:pointer;" onclick="go('festival')">
+        <div style="height:160px;background:var(--bg-alt);border:1px solid var(--border-soft);display:flex;align-items:center;justify-content:center;margin:-32px -28px 24px;color:var(--gold);font-size:32px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--maroon);opacity:0.3;font-weight:300;">II</div>
+        </div>
+        <span class="eyebrow">Annual Festival</span>
+        <h3 style="margin-bottom:10px;font-size:1.5rem;">Nadagramotsava</h3>
+        <p style="font-size:0.92rem;">An annual celebration of nada — gathering artists, rasikas, and seekers in the spirit of Tyagaraja aradhana.</p>
+        <div style="margin-top:16px;font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.18em;color:var(--gold-mid);text-transform:uppercase;cursor:pointer;">View Festival →</div>
+      </div>
+      <div class="card reveal reveal-d3" style="cursor:pointer;" onclick="go('events')">
+        <div style="height:160px;background:var(--bg-alt);border:1px solid var(--border-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:-32px -28px 24px;gap:4px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--maroon);opacity:0.3;font-weight:300;">08</div>
+          <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.2em;color:var(--gold-mid);text-transform:uppercase;">Nov 2025</div>
+        </div>
+        <span class="eyebrow">Celebrations</span>
+        <h3 style="margin-bottom:10px;font-size:1.5rem;">Events</h3>
+        <p style="font-size:0.92rem;">KVN Birthday Celebrations, Tyagaraja Aradhana, Gurukulam recitals — a calendar alive with music and devotion.</p>
+        <div style="margin-top:16px;font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.18em;color:var(--gold-mid);text-transform:uppercase;cursor:pointer;">See Events →</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PARAMPARA MINI -->
+<div class="section silk" style="background:var(--bg-alt);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
+  <div class="wrap tc">
+    <span class="eyebrow reveal">गुरु–शिष्य परम्परा</span>
+    <h2 class="reveal reveal-d1" style="margin-bottom:10px;">The Sacred Lineage</h2>
+    <p class="reveal reveal-d2" style="max-width:520px;margin:0 auto 0;">Every note carries the weight of generations — from the bhakti of Saint Tyagaraja to the students of today.</p>
+
+    <!-- Portrait lineage row -->
+    <div class="lineage-portrait-row reveal reveal-d2">
+
+      <!-- Tyagaraja — no portrait, ornamental node -->
+      <div class="lp-node">
+        <div class="portrait-ring" style="width:72px;height:72px;">
+          <div class="ring-fallback" style="opacity:0.5;display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);">𝄞</span>
+          </div>
+        </div>
+        <div class="lp-name">Saint<br>Tyagaraja</div>
+        <div class="lp-role">Aadi Guru</div>
+      </div>
+
+      <div class="lp-arrow">→</div>
+
+      ${lineagePortrait('Ariyakudi<br>Ramanuja Iyengar','Ariyakudi Bani','assets/images/ariyakudi-1.jpeg',80)}
+
+      <div class="lp-arrow">→</div>
+
+      ${lineagePortrait('K. V.<br>Narayanaswamy','KVN School','assets/images/kvn-2.jpeg',96)}
+
+      <div class="lp-arrow">→</div>
+
+      ${lineagePortrait('Pattabhiram<br>Pandit','Guru · AIR A-Grade','assets/images/pandit-1.jpeg',110,true)}
+
+      <div class="lp-arrow">→</div>
+
+      <div class="lp-node">
+        <div class="portrait-ring" style="width:72px;height:72px;background:linear-gradient(135deg,var(--gold-pale),var(--bg-alt));">
+          <div class="ring-fallback" style="display:flex;align-items:center;justify-content:center;opacity:0.4;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--maroon);">20+</span>
+          </div>
+        </div>
+        <div class="lp-name">Shishyas</div>
+        <div class="lp-role">Students Today</div>
+      </div>
+
+    </div>
+
+    <span class="btn btn-outline reveal reveal-d3" onclick="go('about')">Full Parampara →</span>
+  </div>
+</div>
+
+<!-- GALLERY TEASER -->
+<div class="section" style="background:var(--cream);">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <span class="eyebrow">Visual Archive</span>
+        <h2 style="margin:0;">From the Concerts</h2>
+      </div>
+      <span class="btn btn-outline btn-sm" onclick="go('gallery')">View Full Gallery</span>
+    </div>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:160px;gap:6px;">
+      <div class="photo-cell" style="grid-row:span 2;">
+        <div class="photo-cell-icon">${tanpuraSVG(60, 52, 0.4)}</div>
+        <span class="photo-cell-label">Gudinamana · 2024</span>
+      </div>
+      <div class="photo-cell"><span class="photo-cell-icon" style="font-size:18px;color:var(--gold);">♩</span><span class="photo-cell-label">Temple Concert</span></div>
+      <div class="photo-cell"><span class="photo-cell-label">Audience</span></div>
+      <div class="photo-cell"><span class="photo-cell-label">Artists</span></div>
+      <div class="photo-cell"><span class="photo-cell-label">Festival 2024</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DONATE CTA -->
+<div style="background:var(--bg-alt);border-top:1px solid var(--border-soft);padding:52px 40px;text-align:center;">
+  <div class="wrap-narrow">
+    <span class="eyebrow">Rama Narayana Gurukulam Trust</span>
+    <h2 style="margin-bottom:12px;">Support a Living Tradition</h2>
+    <p style="margin-bottom:28px;">Your patronage sustains the Gudinamana temple series, funds scholarships for deserving students, and preserves the KVN–Ariyakudi legacy.</p>
+    <span class="btn btn-primary" onclick="go('donate')">Contribute to the Parampara</span>
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   PAGE: ABOUT
+════════════════════════════════════════ */
+const pageAbout = () => `
+<div class="page-header">
+  <div class="ph-kolam">${tanpuraSVG(120, 104, 0.12)}</div>
+  <div class="wrap">
+    <span class="eyebrow">Our Story</span>
+    <h1>About the Gurukulam</h1>
+    <p>Rooted in bhakti. Shaped by two great traditions. Carried forward by dedicated shishyas.</p>
+  </div>
+</div>
+
+<!-- ABOUT THE SCHOOL -->
+<div class="section" style="background:var(--cream);">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
+    <div class="reveal">
+      <span class="eyebrow">The Gurukulam</span>
+      <h2 style="margin-bottom:20px;">A Seat of Authentic Learning</h2>
+      ${orn}
+      <p style="margin-bottom:14px;">Rama Narayana Gurukulam was founded on a simple but profound belief: that Carnatic music can only truly be learned in the presence of a qualified guru, through sustained, personal transmission — not from books, recordings, or syllabi alone.</p>
+      <p style="margin-bottom:14px;">The gurukul model places the shishya in close proximity to the guru — learning not just the notes and rhythms, but the <em>bhava</em>, the <em>kalpana</em>, the silences, and the devotion that make Carnatic music a spiritual practice.</p>
+      <p style="margin-bottom:14px;">With 20–30 dedicated students, the gurukulam maintains the intimacy and depth that is central to this tradition. Every student receives individual attention, personalised repertoire building, and mentoring rooted in the KVN and Ariyakudi bani.</p>
+    </div>
+    <div class="reveal reveal-d2">
+      <!-- KVN honour photos in about-school section -->
+      <div class="kvn-honour" style="height:320px;margin-bottom:6px;">
+        <img src="assets/images/kvn-3.jpeg" alt="K. V. Narayanaswamy"
+             onerror="this.parentElement.style.background='var(--bg-alt)'"/>
+        <div class="kvn-honour-label">K. V. Narayanaswamy · The Master</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div class="kvn-honour" style="height:100px;">
+          <img src="assets/images/kvn-1.jpeg" alt="KVN in concert"
+               onerror="this.parentElement.style.background='var(--bg-alt)'"/>
+          <div class="kvn-honour-label" style="font-size:0.45rem;">KVN in Concert</div>
+        </div>
+        <div class="photo-cell" style="height:100px;"><span class="photo-cell-label">Gurukulam Practice</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THE GURU -->
+<div class="section" style="background:var(--bg);">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
+    <div class="reveal">
+      <!-- Multi-photo guru grid -->
+      <div class="guru-photo-grid">
+        <div class="guru-photo-main">
+          <img src="assets/images/pandit-1.jpeg" alt="Pattabhiram Pandit in concert"
+               onerror="this.parentElement.style.background='var(--bg-alt)'"/>
+        </div>
+        <div class="guru-photo-side">
+          <img src="assets/images/pandit-2.jpeg" alt="Pattabhiram Pandit performing"
+               onerror="this.parentElement.style.background='var(--bg-alt)'"/>
+        </div>
+        <div class="guru-photo-side">
+          <img src="assets/images/pandit-3.jpeg" alt="Pattabhiram Pandit"
+               onerror="this.parentElement.style.background='var(--bg-alt)'"/>
+        </div>
+      </div>
+      <div style="background:var(--bg-alt);border:1px solid var(--border-soft);border-left:3px solid var(--gold);padding:18px 20px;margin-top:6px;">
+        <div style="font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:6px;">Distinction</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--maroon);">AIR A-Grade Artist</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:3px;">All India Radio — Highest performing grade</div>
+      </div>
+    </div>
+    <div class="reveal reveal-d1">
+      <span class="eyebrow">The Guru</span>
+      <h2 style="margin-bottom:20px;">Pattabhiram Pandit</h2>
+      ${orn}
+      <p style="margin-bottom:14px;">Pattabhiram Pandit is a vocalist of rare depth and authenticity, recognised by All India Radio as an A-Grade artist — the highest performing classification awarded to Carnatic musicians.</p>
+      <p style="margin-bottom:14px;">His training spans the two great traditions of the 20th century: the fluid, raga-rich style of Shri K. V. Narayanaswamy (KVN School), and the disciplined, structured format of Ariyakudi Ramanuja Iyengar's bani — each contributing a distinct dimension to his artistry.</p>
+      <p style="margin-bottom:14px;">As a teacher, Pattabhiram Pandit believes in transmitting not just technique, but the entire inner world of a kriti — its rasa, its devotional intent, and its place within the parampara. He is known for his meticulous attention to sangati construction and his expansive alapana.</p>
+      <p>He has performed extensively at sabhas, temples, and festivals across India, bringing the legacy of the Tyagaraja parampara to audiences of rasikas and students alike.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PARAMPARA (FULL) -->
+<div class="section silk" style="background:var(--bg-alt);border-top:1px solid var(--border-soft);">
+  <div class="wrap tc">
+    <span class="eyebrow reveal">गुरु–शिष्य परम्परा</span>
+    <h2 class="reveal reveal-d1" style="margin-bottom:12px;">The Sacred Lineage</h2>
+    <p class="reveal reveal-d2" style="max-width:580px;margin:0 auto;">Our parampara flows from the bhakti of Saint Tyagaraja through two great masters who defined Carnatic music in the modern era — and lives on in the shishyas of today.</p>
+
+    <div class="lineage-portrait-row reveal reveal-d2">
+
+      <div class="lp-node">
+        <div class="portrait-ring" style="width:72px;height:72px;">
+          <div class="ring-fallback" style="display:flex;align-items:center;justify-content:center;opacity:0.5;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);">𝄞</span>
+          </div>
+        </div>
+        <div class="lp-name">Saint Tyagaraja</div>
+        <div class="lp-role">Aadi Guru · Composer</div>
+      </div>
+
+      <div class="lp-arrow">→</div>
+
+      ${lineagePortrait('Ariyakudi<br>Ramanuja Iyengar','Ariyakudi Bani','assets/images/ariyakudi-1.jpeg',88)}
+
+      <div class="lp-arrow">→</div>
+
+      ${lineagePortrait('K. V.<br>Narayanaswamy','KVN School','assets/images/kvn-2.jpeg',100)}
+
+      <div class="lp-arrow">→</div>
+
+      ${lineagePortrait('Pattabhiram<br>Pandit','Guru · AIR A-Grade','assets/images/pandit-3.jpeg',116,true)}
+
+      <div class="lp-arrow">→</div>
+
+      <div class="lp-node">
+        <div class="portrait-ring" style="width:72px;height:72px;background:linear-gradient(135deg,var(--gold-pale),var(--bg-alt));">
+          <div class="ring-fallback" style="display:flex;align-items:center;justify-content:center;opacity:0.4;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--maroon);">20+</span>
+          </div>
+        </div>
+        <div class="lp-name">Shishyas</div>
+        <div class="lp-role">Students of Today</div>
+      </div>
+
+    </div>
+
+    <!-- KVN & Ariyakudi honour photos below -->
+    <div class="reveal reveal-d3" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:660px;margin:24px auto 0;">
+      <div>
+        <div class="kvn-honour" style="height:220px;">
+          <img src="assets/images/kvn-1.jpeg" alt="K. V. Narayanaswamy in concert" onerror="this.parentElement.style.background='var(--bg-alt)'"/>
+          <div class="kvn-honour-label">K. V. Narayanaswamy · KVN School</div>
+        </div>
+      </div>
+      <div>
+        <div class="kvn-honour" style="height:220px;">
+          <img src="assets/images/ariyakudi-2.jpeg" alt="Ariyakudi Ramanuja Iyengar" onerror="this.parentElement.style.background='var(--bg-alt)'"/>
+          <div class="kvn-honour-label">Ariyakudi Ramanuja Iyengar</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VALUES -->
+<div class="section" style="background:var(--cream);">
+  <div class="wrap">
+    <div class="tc" style="margin-bottom:36px;">
+      <span class="eyebrow">Our Philosophy</span>
+      <h2>The Three Pillars</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card card-accent">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);margin-bottom:12px;">भक्ति</div>
+        <h4 style="color:var(--maroon);margin-bottom:8px;">Bhakti</h4>
+        <p style="font-size:0.92rem;">Music as devotion. Every raga is an offering, every kriti a prayer. The Tyagaraja parampara teaches that nada — the primordial sound — is the path to the divine.</p>
+      </div>
+      <div class="card card-accent">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);margin-bottom:12px;">मनोधर्म</div>
+        <h4 style="color:var(--maroon);margin-bottom:8px;">Manodharma</h4>
+        <p style="font-size:0.92rem;">The art of creative improvisation. Alapana, niraval, and kalpana swara are the living heart of Carnatic music — spontaneous, yet rooted in rigorous tradition.</p>
+      </div>
+      <div class="card card-accent">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);margin-bottom:12px;">परम्परा</div>
+        <h4 style="color:var(--maroon);margin-bottom:8px;">Parampara</h4>
+        <p style="font-size:0.92rem;">The unbroken chain of transmission. What is passed from guru to shishya cannot be written — it is felt, absorbed, and carried forward in every performance.</p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   PAGE: GUDINAMANA
+════════════════════════════════════════ */
+const pageGudinamana = () => `
+<div class="page-header">
+  <div class="ph-kolam">${tanpuraSVG(120, 104, 0.12)}</div>
+  <div class="wrap">
+    <span class="eyebrow">Monthly Concert Series</span>
+    <h1>Gudinamana</h1>
+    <p>Music offered at the threshold of the sacred — temple concerts as devotional practice.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream);">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
+    <div>
+      <span class="eyebrow">The Concept</span>
+      <h2 style="margin-bottom:18px;">Temple Concerts, Every Month</h2>
+      ${orn}
+      <p style="margin-bottom:14px;">Gudinamana is a monthly concert series performed within the sacred precincts of ancient temples — bringing Carnatic music back to its devotional home. Each performance is an offering, not a performance for applause.</p>
+      <p style="margin-bottom:14px;">Rooted in the tradition of <em>devaranama</em> and <em>manodharma sangita</em>, these concerts reconnect rasikas to the original purpose of this art: bhakti. The ambience of temple stone, the scent of incense, the stillness of sanctified space — together they create the ideal crucible for authentic Carnatic experience.</p>
+      <p style="margin-bottom:24px;">Pattabhiram Pandit and students of the Gurukulam perform kritis from the Tyagaraja canon, with generous alapana and improvisation suited to the temple's presiding deity.</p>
+      <div class="mandala-card" style="margin-bottom:24px;">
+        <span class="mandala-num">48</span>
+        <p style="margin-top:6px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold-pale);">Temple mandala concerts<br>across four sacred years</p>
+        <span class="mandala-sub">An ongoing pilgrimage of music</span>
+      </div>
+      <span class="btn btn-primary" onclick="go('contact')">Invite Us to Your Temple</span>
+    </div>
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div class="photo-cell" style="height:200px;grid-column:span 2;">${tanpuraSVG(60, 52, 0.3)}<span class="photo-cell-label">Featured Concert · 2024</span></div>
+        <div class="photo-cell" style="height:120px;"><span class="photo-cell-label">Temple Venue</span></div>
+        <div class="photo-cell" style="height:120px;"><span class="photo-cell-label">Artists Performing</span></div>
+        <div class="photo-cell" style="height:120px;"><span class="photo-cell-label">Audience</span></div>
+        <div class="photo-cell" style="height:120px;"><span class="photo-cell-label">Sacred Setting</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="background:var(--bg);">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+      <div><span class="eyebrow">Gallery</span><h2 style="margin:0;">Moments from the Mandala</h2></div>
+      <span class="btn btn-outline btn-sm" onclick="go('gallery')">Full Gallery</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+      ${[...Array(8)].map((_,i)=>`<div class="photo-cell" style="height:140px;"><span class="photo-cell-label">Concert ${i+1}</span></div>`).join('')}
+    </div>
+  </div>
+</div>
+
+<div class="section" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="grid-2" style="gap:40px;">
+      <div>
+        <span class="eyebrow">Upcoming</span>
+        <h3 style="margin-bottom:20px;">Next Performances</h3>
+        ${['Ranganathaswamy Temple — Jan 2026','Ekambareswarar Temple — Feb 2026','Kapaleeshwarar Temple — Mar 2026'].map(v=>`
+        <div style="background:var(--cream);border:1px solid var(--border-soft);border-left:3px solid var(--gold);padding:16px 18px;margin-bottom:10px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--maroon);">${v.split('—')[0]}</div>
+          <div style="font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.16em;color:var(--gold-mid);text-transform:uppercase;">${v.split('—')[1]}</div>
+        </div>`).join('')}
+      </div>
+      <div>
+        <span class="eyebrow">Past Venues</span>
+        <h3 style="margin-bottom:20px;">Where We Have Offered</h3>
+        ${['Brihadeeshwara Temple, Thanjavur','Varadharaja Perumal Temple, Kanchipuram','Thillai Nataraja Temple, Chidambaram','Meenakshi Sundareswarar Temple, Madurai','Arunachaleswarar Temple, Tiruvannamalai'].map(v=>`
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border-soft);">
+          <span style="font-family:'EB Garamond',serif;font-size:0.95rem;color:var(--text);">${v}</span>
+          <span style="font-family:'Cinzel',serif;font-size:0.52rem;letter-spacing:0.12em;color:var(--text-muted);text-transform:uppercase;white-space:nowrap;padding-left:12px;">2024</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   PAGE: FESTIVAL
+════════════════════════════════════════ */
+const pageFestival = () => `
+<div class="page-header">
+  <div class="ph-kolam">${tanpuraSVG(120, 104, 0.12)}</div>
+  <div class="wrap">
+    <span class="eyebrow">Annual Music Festival</span>
+    <h1>Nadagramotsava</h1>
+    <p>A celebration of nada — gathering artists, rasikas, and seekers in the spirit of Tyagaraja aradhana.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream);">
+  <div class="wrap">
+    <div class="tc" style="margin-bottom:40px;">
+      <span class="eyebrow">Year Archive</span>
+      <h2>Two Editions of Devotion</h2>
+      <p style="max-width:520px;margin:10px auto 0;">Each year, the Gurukulam hosts a multi-day festival bringing together vidwans, students, and rasikas in the tradition of Tyagaraja aradhana.</p>
+    </div>
+    <div class="grid-2">
+      ${[{yr:'2023',ed:'First',desc:'The inaugural festival brought together celebrated artists and young talents in a four-day celebration of Carnatic tradition — marking the Gurukulam\'s emergence into the broader musical community. Four days of concerts, discussions, and devotional singing.',roman:'I'},
+         {yr:'2024',ed:'Second',desc:'Expanding the vision — the second edition featured thematic concerts structured around raga families, new collaborations with senior vidwans, and a growing community of dedicated rasikas. The festival grew to include a thematic lecture-demonstration series.',roman:'II'}].map(f=>`
+      <div class="card" style="position:relative;overflow:hidden;">
+        <div style="position:absolute;top:10px;right:18px;font-family:'Cormorant Garamond',serif;font-size:5.5rem;color:var(--maroon);opacity:0.07;font-weight:300;line-height:1;">${f.roman}</div>
+        <span class="eyebrow">${f.ed} Edition</span>
+        <h3 style="color:var(--maroon);margin-bottom:10px;">Nadagramotsava ${f.yr}</h3>
+        <p style="font-size:0.93rem;margin-bottom:20px;">${f.desc}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:20px;">
+          <div class="photo-cell" style="height:100px;"><span class="photo-cell-label">Concert</span></div>
+          <div class="photo-cell" style="height:100px;"><span class="photo-cell-label">Artists</span></div>
+        </div>
+        <a style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.18em;color:var(--maroon);text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:2px;cursor:pointer;">View ${f.yr} Archive →</a>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>
+
+<div class="section" style="background:var(--bg);">
+  <div class="wrap">
+    <div class="tc" style="margin-bottom:32px;">
+      <span class="eyebrow">Artists</span>
+      <h2>Invited Vidwans</h2>
+    </div>
+    <div class="grid-4">
+      ${['Vocalist','Violin','Mridangam','Veena'].map(ins=>`
+      <div class="card" style="text-align:center;padding:24px 16px;">
+        <div class="photo-cell" style="height:110px;margin:-24px -16px 16px;">${tanpuraSVG(44, 38, 0.2)}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--maroon);">Artist Name</div>
+        <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.16em;color:var(--gold-mid);text-transform:uppercase;margin-top:4px;">${ins}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   PAGE: EVENTS
+════════════════════════════════════════ */
+const pageEvents = () => `
+<div class="page-header">
+  <div class="ph-kolam">${tanpuraSVG(120, 104, 0.12)}</div>
+  <div class="wrap">
+    <span class="eyebrow">Upcoming &amp; Recent</span>
+    <h1>Events &amp; Celebrations</h1>
+    <p>KVN Birthday Celebrations, Tyagaraja Aradhana, Gurukulam concerts, and more.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream);">
+  <div class="wrap">
+    <!-- Filter -->
+    <div style="display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap;">
+      ${['All Events','Upcoming','Celebrations','Concerts','Past'].map((f,i)=>`
+      <button onclick="filterEvents(this)" class="btn btn-sm ${i===0?'btn-primary':'btn-outline'}" style="padding:7px 18px;">${f}</button>`).join('')}
+    </div>
+    <!-- Events -->
+    <div id="events-list">
+      ${[
+        {day:'08',mo:'Nov 2025',title:'KVN Birthday Celebration',desc:'A commemorative concert honouring the birth anniversary of Shri K. V. Narayanaswamy — an evening of his favourite kritis and rare compositions performed by Pattabhiram Pandit and the Gurukulam ensemble.',venue:'Venue TBA',type:'Celebration'},
+        {day:'Jan',mo:'2026',title:'Tyagaraja Aradhana',desc:'The annual Aradhana — an offering of devotion through the Pancharatna Kritis and selected compositions from the Bhakti canon, performed in the traditional manner.',venue:'Temple Premises',type:'Aradhana'},
+        {day:'Mar',mo:'2026',title:'Nadagramotsava 2026',desc:'The third edition of the annual Gurukulam festival — two days of curated concerts, thematic alapanas, and an open session with the guru on the KVN bani.',venue:'TBA',type:'Festival'},
+      ].map(e=>`
+      <div class="event-row">
+        <div>
+          <span class="ev-day">${e.day}</span>
+          <span class="ev-mo">${e.mo}</span>
+        </div>
+        <div>
+          <h3 class="ev-title">${e.title}</h3>
+          <p class="ev-desc">${e.desc}</p>
+          <div class="ev-meta">
+            <span>📍 ${e.venue}</span>
+            <span>🎵 Pattabhiram Pandit</span>
+          </div>
+        </div>
+        <span class="btn btn-outline btn-sm" style="align-self:center;white-space:nowrap;">Details</span>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   PAGE: GALLERY
+════════════════════════════════════════ */
+const pageGallery = () => `
+<div class="page-header">
+  <div class="ph-kolam">${tanpuraSVG(120, 104, 0.12)}</div>
+  <div class="wrap">
+    <span class="eyebrow">Visual Archive</span>
+    <h1>Media Gallery</h1>
+    <p>Photographs and audio from Gudinamana, Nadagramotsava, and Gurukulam concerts.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream);">
+  <div class="wrap">
+    <div class="tab-bar">
+      <button class="tab-btn on" onclick="switchGalleryTab(this,'photos')">Photographs</button>
+      <button class="tab-btn" onclick="switchGalleryTab(this,'audio')">Audio Clips</button>
+      <button class="tab-btn" onclick="switchGalleryTab(this,'concerts')">Concerts</button>
+    </div>
+    <!-- Filter chips -->
+    <div style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;">
+      ${['All','Gudinamana','Nadagramotsava','KVN Celebration','Students'].map((f,i)=>`
+      <button onclick="filterGallery(this)" style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;padding:5px 14px;border:1px solid var(--border);background:${i===0?'var(--maroon)':'var(--cream)'};color:${i===0?'var(--gold-pale)':'var(--text-muted)'};cursor:pointer;transition:all 0.2s;">${f}</button>`).join('')}
+    </div>
+    <!-- Photos panel -->
+    <div id="panel-photos">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:160px;gap:6px;">
+        <div class="photo-cell" style="grid-row:span 2;">${tanpuraSVG(60, 52, 0.35)}<span class="photo-cell-label">Gudinamana Featured</span></div>
+        <div class="photo-cell"><span class="photo-cell-label">Temple Concert</span></div>
+        <div class="photo-cell"><span class="photo-cell-label">Festival 2024</span></div>
+        <div class="photo-cell" style="grid-column:span 2;"><span class="photo-cell-label">KVN Celebration · Nov 2025</span></div>
+        <div class="photo-cell"><span class="photo-cell-label">Students</span></div>
+        <div class="photo-cell"><span class="photo-cell-label">Alapana</span></div>
+        <div class="photo-cell" style="grid-row:span 2;grid-column:span 2;">${tanpuraSVG(70, 61, 0.2)}<span class="photo-cell-label">Nadagramotsava 2024</span></div>
+        <div class="photo-cell"><span class="photo-cell-label">Artists</span></div>
+        <div class="photo-cell"><span class="photo-cell-label">Audience</span></div>
+        <div class="photo-cell"><span class="photo-cell-label">Venue</span></div>
+        <div class="photo-cell"><span class="photo-cell-label">Concert Hall</span></div>
+      </div>
+      <div class="tc" style="margin-top:24px;">
+        <span class="btn btn-outline">Load More</span>
+      </div>
+    </div>
+    <!-- Audio panel -->
+    <div id="panel-audio" style="display:none;">
+      <p style="margin-bottom:20px;color:var(--text-muted);font-style:italic;">Select a clip to listen. All recordings are from live Gurukulam performances.</p>
+      ${[
+        {name:'Endararo Mahanubhavulu',raga:'Sri Raga · Adi Tala',dur:'8:24'},
+        {name:'Nagumomu Ganaleni',raga:'Abheri · Adi Tala',dur:'6:10'},
+        {name:'Manasa Sancharare',raga:'Sahana · Adi Tala',dur:'9:45'},
+        {name:'Brihadeeshwara Palaya',raga:'Kamboji · Adi Tala',dur:'11:02'},
+      ].map(a=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--bg);border:1px solid var(--border-soft);margin-bottom:8px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--bg-alt)'" onmouseout="this.style.background='var(--bg)'">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div style="width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px;flex-shrink:0;">▶</div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--maroon);">${a.name}</div>
+            <div style="font-size:0.82rem;color:var(--text-muted);font-style:italic;">${a.raga}</div>
+          </div>
+        </div>
+        <div style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.16em;color:var(--text-muted);">${a.dur}</div>
+      </div>`).join('')}
+    </div>
+    <!-- Concerts panel -->
+    <div id="panel-concerts" style="display:none;">
+      <p style="margin-bottom:20px;color:var(--text-muted);font-style:italic;">Concert recordings open in a separate player on click. Not auto-embedded to keep load times fast.</p>
+      <div class="grid-3">
+        ${['Gudinamana · Brihadeeshwara Temple 2024','Nadagramotsava 2024 · Evening Concert','KVN Birthday Celebration 2025'].map(c=>`
+        <div style="cursor:pointer;" onmouseover="this.firstElementChild.style.background='var(--bg-alt)'" onmouseout="this.firstElementChild.style.background='var(--bg)'">
+          <div class="photo-cell" style="height:160px;background:var(--bg);border:1px solid var(--border-soft);transition:background 0.2s;">
+            <div style="width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;">▶</div>
+            <span class="photo-cell-label">Watch Concert</span>
+          </div>
+          <div style="padding:10px 0 0;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:0.95rem;color:var(--maroon);">${c}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   PAGE: LIBRARY
+════════════════════════════════════════ */
+const pageLibrary = () => `
+<div class="page-header">
+  <div class="ph-kolam">${tanpuraSVG(120, 104, 0.12)}</div>
+  <div class="wrap">
+    <span class="eyebrow">Knowledge Repository</span>
+    <h1>Kriti Library</h1>
+    <p>Curated kritis with audio recordings and notation in the KVN school tradition. Free and paid access.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream);">
+  <div class="wrap">
+    <!-- Search -->
+    <div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:28px;">
+      <div class="form-group" style="gap:0;">
+        <input type="text" placeholder="🔍  Search by kriti, raga, or composer..." style="font-size:0.95rem;"/>
+      </div>
+      <div class="form-group" style="gap:0;">
+        <select><option>All Ragas</option><option>Sri Raga</option><option>Abheri</option><option>Sahana</option><option>Kamboji</option><option>Shankarabharanam</option></select>
+      </div>
+      <div class="form-group" style="gap:0;">
+        <select><option>All Access</option><option>Free</option><option>Paid</option></select>
+      </div>
+    </div>
+
+    <!-- Kriti cards -->
+    <div class="grid-3">
+      ${[
+        {name:'Endararo Mahanubhavulu',raga:'Sri Raga',tala:'Adi',comp:'Tyagaraja',price:'Free',badge:'free'},
+        {name:'Nagumomu Ganaleni',raga:'Abheri',tala:'Adi',comp:'Tyagaraja',price:'₹199',badge:''},
+        {name:'Manasa Sancharare',raga:'Sahana',tala:'Adi',comp:'Tyagaraja',price:'₹199',badge:''},
+        {name:'Balagopala',raga:'Surati',tala:'Rupaka',comp:'Tyagaraja',price:'₹199',badge:''},
+        {name:'Rara Venu',raga:'Asaveri',tala:'Adi',comp:'Syama Sastri',price:'₹149',badge:''},
+        {name:'Brihadeeshwara Palaya',raga:'Kamboji',tala:'Adi',comp:'Dikshitar',price:'₹149',badge:''},
+      ].map(k=>`
+      <div class="card" style="cursor:pointer;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--bark);margin-bottom:3px;">${k.name}</div>
+            <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.14em;color:var(--text-muted);text-transform:uppercase;">${k.raga} · ${k.tala} · ${k.comp}</div>
+          </div>
+          <span class="kr-badge ${k.badge}">${k.price}</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--border-soft);">
+          <span style="color:var(--gold);font-size:12px;">▶</span>
+          <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.14em;color:var(--text-muted);text-transform:uppercase;">Preview</span>
+          <span style="flex:1;"></span>
+          <span style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.14em;color:var(--gold-mid);text-transform:uppercase;">📄 Notation</span>
+        </div>
+        <span class="btn ${k.badge==='free'?'btn-outline':'btn-primary'} btn-sm" style="display:block;text-align:center;margin-top:10px;">${k.badge==='free'?'Access Free':'Purchase Access'}</span>
+      </div>`).join('')}
+    </div>
+
+    <div class="tc" style="margin-top:28px;">
+      <span class="btn btn-outline">Load More Kritis</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-sm" style="background:var(--bg-alt);border-top:1px solid var(--border-soft);">
+  <div class="wrap-narrow tc">
+    <span class="eyebrow">Subscription</span>
+    <h2 style="margin-bottom:12px;">Full Library Access</h2>
+    <p style="margin-bottom:24px;">Subscribe for unlimited access to all kritis — audio, notation PDFs, and sangati variations in the KVN school tradition.</p>
+    <div class="grid-3" style="margin-bottom:24px;max-width:600px;margin-left:auto;margin-right:auto;">
+      <div style="background:var(--cream);border:1px solid var(--border-soft);padding:20px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--maroon);">₹499</div>
+        <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.16em;color:var(--text-muted);text-transform:uppercase;">Per Month</div>
+      </div>
+      <div style="background:var(--maroon);padding:20px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold-light);">₹4,499</div>
+        <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.16em;color:rgba(221,185,106,0.55);text-transform:uppercase;">Per Year · Best Value</div>
+      </div>
+      <div style="background:var(--cream);border:1px solid var(--border-soft);padding:20px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--maroon);">₹9,999</div>
+        <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.16em;color:var(--text-muted);text-transform:uppercase;">Lifetime Access</div>
+      </div>
+    </div>
+    <span class="btn btn-primary">Subscribe to Full Library</span>
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   PAGE: STUDENT PORTAL
+════════════════════════════════════════ */
+const pagePortal = () => `
+<div class="page-header">
+  <div class="ph-kolam">${tanpuraSVG(120, 104, 0.12)}</div>
+  <div class="wrap">
+    <span class="eyebrow">For Enrolled Students</span>
+    <h1>Student Portal</h1>
+    <p>Your private space for class recordings, lesson materials, and notation downloads.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream);">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
+
+    <!-- Login -->
+    <div>
+      <span class="eyebrow">Student Login</span>
+      <h2 style="margin-bottom:24px;">Access Your Materials</h2>
+      <div style="background:var(--bg);border:1px solid var(--border);padding:36px 32px;">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••"/>
+          </div>
+          <span class="btn btn-primary" style="display:block;text-align:center;">Enter Portal</span>
+          <div style="text-align:center;font-size:0.85rem;color:var(--text-muted);">
+            <a style="color:var(--maroon);cursor:pointer;">Forgot your password?</a>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--bg-alt);border:1px solid var(--border-soft);border-left:3px solid var(--gold);padding:16px 18px;margin-top:16px;">
+        <p style="font-size:0.9rem;">Not yet enrolled? <a onclick="go('contact')" style="color:var(--maroon);cursor:pointer;">Apply for admission</a> to Rama Narayana Gurukulam.</p>
+      </div>
+    </div>
+
+    <!-- Benefits -->
+    <div>
+      <span class="eyebrow">What's Inside</span>
+      <h2 style="margin-bottom:24px;">Your Learning Resource</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        ${[
+          {icon:'🎙',title:'Class Recordings',desc:'Full recordings of your personal lessons, organised by date and repertoire.'},
+          {icon:'📄',title:'Notation PDFs',desc:'Downloadable notation sheets in the KVN school style for your assigned kritis.'},
+          {icon:'📚',title:'Lesson Notes',desc:'Guru\'s written notes on sangati variations, alapana structure, and performance tips.'},
+          {icon:'🔒',title:'Private Access',desc:'Your portal is personal — only you and your guru can see your materials.'},
+        ].map(b=>`
+        <div style="display:flex;gap:16px;align-items:flex-start;background:var(--bg);border:1px solid var(--border-soft);padding:18px 20px;">
+          <div style="font-size:22px;flex-shrink:0;margin-top:2px;">${b.icon}</div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--maroon);margin-bottom:3px;">${b.title}</div>
+            <p style="font-size:0.88rem;margin:0;">${b.desc}</p>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   PAGE: DONATE
+════════════════════════════════════════ */
+const pageDonate = () => `
+<div class="page-header">
+  <div class="ph-kolam">${tanpuraSVG(120, 104, 0.12)}</div>
+  <div class="wrap">
+    <span class="eyebrow">Rama Narayana Gurukulam Trust</span>
+    <h1>Support the Tradition</h1>
+    <p>Your patronage sustains a living tradition — from temple concerts to student scholarships.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream);">
+  <div class="wrap-narrow tc">
+    <span class="eyebrow">Purpose</span>
+    <h2 style="margin-bottom:16px;">What Your Donation Supports</h2>
+    <div class="ornament ornament-center"><span class="orn-sym">✦</span></div>
+    <p>The Rama Narayana Gurukulam Trust exists to preserve and propagate the Carnatic tradition in its most authentic form. Every rupee contributed goes directly toward sustaining the gurukulam, the Gudinamana temple series, and the education of talented students who cannot afford fees.</p>
+  </div>
+</div>
+
+<div class="section-sm" style="background:var(--bg);">
+  <div class="wrap">
+    <div class="grid-3" style="max-width:760px;margin:0 auto;">
+      ${[
+        {icon:'🏛',title:'Temple Concerts',desc:'Venue, logistics, and sound for the Gudinamana monthly series across 48 temples.'},
+        {icon:'🎓',title:'Student Scholarships',desc:'Supporting deserving shishyas who demonstrate genuine commitment to the parampara.'},
+        {icon:'📼',title:'Documentation',desc:'Recording, notation, and archiving the KVN tradition for future generations.'},
+      ].map(i=>`
+      <div class="card" style="text-align:center;">
+        <div style="font-size:28px;margin-bottom:12px;">${i.icon}</div>
+        <h4 style="color:var(--maroon);margin-bottom:8px;">${i.title}</h4>
+        <p style="font-size:0.9rem;">${i.desc}</p>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>
+
+<div class="section" style="background:var(--bg-alt);">
+  <div class="wrap-narrow tc">
+    <span class="eyebrow">Donation Tiers</span>
+    <h2 style="margin-bottom:12px;">Choose Your Contribution</h2>
+    <p style="margin-bottom:32px;">All donations are eligible for tax exemption under Section 80G of the Income Tax Act.</p>
+    <div class="grid-3" style="margin-bottom:28px;" id="tier-grid">
+      <div class="tier-card" onclick="selectTier(this)">
+        <span class="tier-amt">₹1,000</span>
+        <div class="tier-lbl">Shraddha</div>
+        <div class="tier-desc">Monthly support patron</div>
+      </div>
+      <div class="tier-card sel" onclick="selectTier(this)">
+        <span class="tier-amt">₹5,000</span>
+        <div class="tier-lbl">Saptaha</div>
+        <div class="tier-desc">Annual festival patron</div>
+      </div>
+      <div class="tier-card" onclick="selectTier(this)">
+        <span class="tier-amt">₹10,000</span>
+        <div class="tier-lbl">Mahadan</div>
+        <div class="tier-desc">Legacy donor</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;max-width:380px;margin:0 auto 24px;">
+      <div class="form-group" style="flex:1;text-align:left;">
+        <label>Custom Amount (₹)</label>
+        <input type="number" placeholder="Enter amount"/>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:16px;">
+      <input type="checkbox" id="recur" style="accent-color:var(--maroon);width:15px;height:15px;"/>
+      <label for="recur" style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;">Make this a monthly recurring donation</label>
+    </div>
+    <span class="btn btn-primary">Proceed to Payment</span>
+    <p style="font-size:0.8rem;color:var(--text-muted);font-style:italic;margin-top:14px;">80G certificate emailed automatically upon payment. Bank transfer details available on request.</p>
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   PAGE: CONTACT
+════════════════════════════════════════ */
+const pageContact = () => `
+<div class="page-header">
+  <div class="ph-kolam">${tanpuraSVG(120, 104, 0.12)}</div>
+  <div class="wrap">
+    <span class="eyebrow">Reach Us</span>
+    <h1>Come, Be Part<br>of the Parampara</h1>
+    <p>Whether you seek to learn, listen, or support — we welcome you.</p>
+  </div>
+</div>
+
+<div class="section" style="background:var(--cream);">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1.1fr;gap:72px;">
+
+    <div>
+      <span class="eyebrow">Details</span>
+      <h2 style="margin-bottom:20px;">Get in Touch</h2>
+      <p style="margin-bottom:28px;">We respond within two working days. For urgent concert or event enquiries, please call directly.</p>
+      ${[
+        {icon:'📍',label:'Location',val:'Rama Narayana Gurukulam<br>[City, State] — India'},
+        {icon:'✉',label:'Email',val:'gurukulam@ramanarayana.org'},
+        {icon:'📞',label:'Phone',val:'+91 XXXXX XXXXX'},
+      ].map(d=>`
+      <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:22px;">
+        <div style="font-size:18px;flex-shrink:0;margin-top:3px;">${d.icon}</div>
+        <div>
+          <div style="font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:3px;">${d.label}</div>
+          <div style="color:var(--text-mid);font-size:0.95rem;" innerHTML>${d.val}</div>
+        </div>
+      </div>`).join('')}
+      <div style="margin-top:8px;padding:20px 22px;background:var(--bg);border:1px solid var(--border-soft);">
+        <div style="font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:12px;">Admission Enquiry</div>
+        <p style="font-size:0.9rem;margin-bottom:12px;">Interested in learning at the Gurukulam? Use the form to introduce yourself and describe your musical background.</p>
+        <div style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.16em;color:var(--maroon);text-transform:uppercase;cursor:pointer;" onclick="document.querySelector('#purpose-select').value='Enrolment';">Apply for Admission →</div>
+      </div>
+    </div>
+
+    <div>
+      <form style="display:flex;flex-direction:column;gap:18px;" onsubmit="return false;">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Purpose of Enquiry</label>
+          <select id="purpose-select">
+            <option>Enrolment — Learning Carnatic Music</option>
+            <option>Gudinamana Concert Series</option>
+            <option>Nadagramotsava Festival</option>
+            <option>Donations &amp; Patronage</option>
+            <option>Press &amp; Media</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about yourself or your enquiry..."></textarea>
+        </div>
+        <span class="btn btn-primary" style="text-align:center;cursor:pointer;">Send Your Message</span>
+        <p style="font-size:0.8rem;color:var(--text-muted);text-align:center;font-style:italic;">We respond within 2 working days.</p>
+      </form>
+    </div>
+
+  </div>
+</div>
+`;
+
+/* ════════════════════════════════════════
+   ROUTER
+════════════════════════════════════════ */
+const pages = {
+  home: pageHome,
+  about: pageAbout,
+  gudinamana: pageGudinamana,
+  festival: pageFestival,
+  events: pageEvents,
+  gallery: pageGallery,
+  library: pageLibrary,
+  portal: pagePortal,
+  donate: pageDonate,
+  contact: pageContact,
+};
+
+let currentPage = '';
+
+function go(page) {
+  if (page === currentPage) return;
+  const app = document.getElementById('app');
+
+  app.classList.add('leaving');
+  setTimeout(() => {
+    currentPage = page;
+    app.innerHTML = (pages[page] || pages.home)();
+    app.classList.remove('leaving');
+    app.classList.add('entering');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        app.classList.remove('entering');
+        setupReveal(); /* ← trigger scroll-reveal after content is painted */
+      });
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateNav(page);
+    location.hash = page;
+  }, 200);
+}
+
+function updateNav(page) {
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+}
+
+/* ════════════════════════════════════════
+   PAGE INTERACTIONS
+════════════════════════════════════════ */
+function switchGalleryTab(el, panel) {
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  ['photos','audio','concerts'].forEach(p => {
+    const el = document.getElementById('panel-' + p);
+    if (el) el.style.display = p === panel ? 'block' : 'none';
+  });
+}
+
+function filterGallery(el) {
+  document.querySelectorAll('#panel-photos ~ * button, .wrap button[onclick*="filterGallery"]').forEach(b => {
+    b.style.background = 'var(--cream)';
+    b.style.color = 'var(--text-muted)';
+  });
+  el.style.background = 'var(--maroon)';
+  el.style.color = 'var(--gold-pale)';
+}
+
+function filterEvents(el) {
+  document.querySelectorAll('#events-list').length; // placeholder
+  el.closest('.wrap').querySelectorAll('.btn').forEach(b => {
+    b.className = b.className.replace('btn-primary','btn-outline');
+  });
+  el.className = el.className.replace('btn-outline','btn-primary');
+}
+
+function selectTier(el) {
+  document.querySelectorAll('.tier-card').forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function toggleMenu() {
+  const links = document.getElementById('nav-links');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'absolute';
+  links.style.top = '66px';
+  links.style.left = '0'; links.style.right = '0';
+  links.style.background = 'var(--cream)';
+  links.style.padding = '16px 24px';
+  links.style.borderBottom = '1px solid var(--border)';
+  links.style.boxShadow = 'var(--shadow)';
+}
+
+/* ════════════════════════════════════════
+   NAV SCROLL SHADOW
+════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  /* ── Populate footer tanpura mark ── */
+  const footMark = document.getElementById('foot-tanpura-mark');
+  if (footMark) footMark.innerHTML = tanpuraSVG(28, 24, 1);
+
+  /* ── Populate nav seal: prefer badge (circle), fallback to tanpura SVG ── */
+  const seal = document.getElementById('nav-seal-logo');
+  if (seal) {
+    if (BADGE_IMG_PATH) {
+      /* Badge has black circular bg — mix-blend-mode:multiply dissolves it on light nav */
+      seal.innerHTML = `<img src="${BADGE_IMG_PATH}" alt="Rama Narayana Gurukulam"
+        style="height:44px;width:44px;border-radius:50%;mix-blend-mode:multiply;object-fit:cover;"
+        onerror="this.outerHTML=tanpuraSVG(48,42,1)" />`;
+    } else if (LOGO_IMG_PATH) {
+      seal.innerHTML = `<img src="${LOGO_IMG_PATH}" alt="Rama Narayana Gurukulam logo"
+        style="height:44px;width:auto;mix-blend-mode:multiply;" />`;
+    } else {
+      seal.innerHTML = tanpuraSVG(48, 42, 1);
+    }
+  }
+  const hash = location.hash.slice(1);
+  go(hash && pages[hash] ? hash : 'home');
+});
+
+window.addEventListener('hashchange', () => {
+  const hash = location.hash.slice(1);
+  if (hash && pages[hash] && hash !== currentPage) go(hash);
+});
+
+/* ════════════════════════════════════════
+   SCROLL REVEAL — IntersectionObserver
+════════════════════════════════════════ */
+let revealObserver = null;
+
+function setupReveal() {
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('on');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+  /* Observe all .reveal elements in current page */
+  document.querySelectorAll('#app .reveal').forEach(el => revealObserver.observe(el));
+
+  /* Hero elements above-fold — trigger immediately */
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.querySelectorAll('#app .reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) el.classList.add('on');
+      });
+    });
+  });
+}
+
+/* setupReveal is called from inside go() after each page transition */
+</script>
+</body>
+</html>
